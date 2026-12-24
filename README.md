@@ -1,5 +1,7 @@
 # PyVeri — Veri Bilimi İçin Sıfırdan Türkçe Python Eğitimi
 
+> **🚀 Eğitime Hemen Başla:** [g3kan.github.io/python-egitimi](https://g3kan.github.io/python-egitimi/)
+
 Hiç programlama bilmeyenler için hazırlanmış, **tamamen ücretsiz, Türkçe ve etkileşimli** Python & Veri Bilimi eğitimi!
 
 Kurulum veya üyelik gerekmeden, tüm Python, NumPy, Pandas, Matplotlib ve Seaborn kodlarını **doğrudan tarayıcında** yazıp çalıştırabilir; her dersin sonunda indirilebilir gerçek CSV dosyalarıyla kendi bilgisayarındaki **Anaconda & Jupyter Notebook** ortamında pratik yapabilirsin.
