@@ -1,0 +1,13 @@
+calisan_id,departman,sehir,yas,kidem_yil,maas,performans_puani
+1,Yazılım,İstanbul,28,3,52000,88
+2,Yazılım,Ankara,,5,64000,92
+3,Yazılım,İstanbul,34,7,,95
+4,Pazarlama,İzmir,26,2,34000,79
+5,Pazarlama,İstanbul,31,4,,84
+6,Pazarlama,,29,3,37000,81
+7,Veri Bilimi,İstanbul,27,2,58000,91
+8,Veri Bilimi,Ankara,33,6,74000,96
+9,Veri Bilimi,İzmir,,4,65000,
+10,İnsan Kaynakları,Ankara,35,8,44000,85
+11,İnsan Kaynakları,İstanbul,25,1,,76
+12,Yazılım,İzmir,30,4,56000,89
