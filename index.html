@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyVeri — Veri Bilimi İçin Sıfırdan Python Eğitimi</title>
+  <meta name="description" content="Hiç bilmeyenler için tamamen tarayıcıda çalışan, etkileşimli Türkçe Python ve Veri Bilimi eğitimi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobil Menü Arka Planı -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sol Menü (Müfredat) -->
+    <aside id="sidebar" class="sidebar" aria-label="Ders Müfredatı">
+      <div class="sidebar-header">
+        <a href="#00-giris" class="brand" id="brand-link">
+          <span class="brand-logo" aria-hidden="true">Py</span>
+          <div class="brand-text">
+            <strong>PyVeri</strong>
+            <span>Veri Bilimi İçin Python</span>
+          </div>
+        </a>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Menüyü kapat" type="button">
+          ✕
+        </button>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-card-top">
+          <span>Genel İlerleme</span>
+          <strong id="progress-text">0 / 23</strong>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-sub" id="homework-progress-text">Jupyter Ödevleri: 0 tamamlandı</div>
+      </div>
+
+      <nav class="nav-scroll">
+        <div class="nav-section-title">Etap 1 · Python Temelleri</div>
+        <ul id="lesson-nav-stage1" class="lesson-nav"></ul>
+
+        <div class="nav-section-title nav-section-upcoming">
+          <span>Etap 2 · Veri Bilimi</span>
+        </div>
+        <ul id="lesson-nav-stage2" class="lesson-nav"></ul>
+        <ul class="lesson-nav upcoming-nav" aria-label="Yakında eklenecek dersler">
+          <li class="upcoming-item">Yakında: Makine Öğrenmesine Giriş (Scikit-learn)</li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="reset-progress-btn" class="text-btn" type="button">İlerlemeyi Sıfırla</button>
+      </div>
+    </aside>
+
+    <!-- Ana İçerik -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Menüyü aç" type="button">
+            ☰
+          </button>
+          <div class="topbar-crumb">
+            <span id="topbar-stage" class="crumb-stage">Etap 1</span>
+            <span class="crumb-sep">/</span>
+            <span id="topbar-title" class="crumb-title">Yükleniyor...</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="py-status" class="py-status status-idle" title="Python tarayıcı motoru durumu">
+            <span class="status-dot"></span>
+            <span class="status-label">Python Hazır (İlk çalıştırmada yüklenir)</span>
+          </div>
+          <button id="sandbox-open-btn" class="btn btn-outline btn-sm" type="button" title="Serbest Python deneme alanı">
+            ⚡ Serbest Alan
+          </button>
+          <button id="theme-toggle" class="icon-btn" aria-label="Temayı değiştir" title="Açık / Karanlık Tema" type="button">
+            🌙
+          </button>
+        </div>
+      </header>
+
+      <main id="lesson-container" class="lesson-container" tabindex="-1">
+        <!-- Ders içeriği JS tarafından buraya render edilir -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Serbest Kod Deneme Alanı (Dialog) -->
+  <dialog id="sandbox-dialog" class="sandbox-dialog" aria-labelledby="sandbox-title">
+    <div class="sandbox-header">
+      <div>
+        <h2 id="sandbox-title">⚡ Serbest Python Alanı</h2>
+        <p class="sandbox-sub">Aklına gelen her Python kodunu burada özgürce dene. (Ctrl+Enter ile çalıştır)</p>
+      </div>
+      <button id="sandbox-close-btn" class="icon-btn" aria-label="Kapat" type="button">✕</button>
+    </div>
+    <div class="sandbox-body">
+      <textarea id="sandbox-code" class="code-input sandbox-textarea" spellcheck="false" aria-label="Serbest Python kodu"># İstediğin Python kodunu buraya yaz ve Çalıştır'a bas!
+ad = "Veri Bilimci"
+sayilar = [10, 20, 30, 40]
+print(f"Merhaba {ad}!")
+print("Ortalama:", sum(sayilar) / len(sayilar))
+</textarea>
+      <div class="editor-actions">
+        <button id="sandbox-run-btn" class="btn btn-primary" type="button">▶ Çalıştır</button>
+        <button id="sandbox-clear-btn" class="btn btn-ghost" type="button">Çıktıyı Temizle</button>
+      </div>
+      <pre id="sandbox-output" class="code-output" aria-live="polite">Çıktı burada görünecek...</pre>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
